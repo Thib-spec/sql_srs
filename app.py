@@ -2,13 +2,13 @@ import streamlit as st
 import pandas as pd
 import duckdb as duckdb
 import io
+
 csv = '''
 beverage,price
 orange juice,2.5
 Expresso,2
 Tea,3
 '''
-beverages = pd.read_csv(io.StringIO(csv))
 
 csv2 = '''
 food_item,food_price
@@ -17,6 +17,10 @@ chocolatine,2
 muffin,3
 '''
 
+food_items = pd.read_csv(io.StringIO(csv2))
+beverages = pd.read_csv(io.StringIO(csv))
+
+
 answer = """
 SELECT * FROM beverages
 CROSS JOIN food_items
@@ -24,7 +28,7 @@ CROSS JOIN food_items
 
 solution = duckdb.sql(answer).df()
 
-food_items = pd.read_csv(io.StringIO(csv2))
+
 
 st.write("""
 # SQL CRS
