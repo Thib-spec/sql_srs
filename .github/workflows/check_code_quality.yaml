@@ -1,3 +1,4 @@
+
 name: check_code_quality
 
 on: pull_request
@@ -22,6 +23,7 @@ jobs:
   pylint:
     name: Pylint (optional)
     runs-on: ubuntu-24.04
+    continue-on-error: true
 
     steps:
       - uses: actions/checkout@v7
@@ -34,4 +36,3 @@ jobs:
 
       - name: Run Pylint
         run: pylint $(git ls-files '*.py')
-        continue-on-error: true
