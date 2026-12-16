@@ -12,7 +12,7 @@ Expresso,2
 Tea,3
 """
 
-CSV2 = """
+CSV2= """
 food_item,food_price
 cookie juice,2.5
 chocolatine,2
