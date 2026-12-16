@@ -12,7 +12,7 @@ Expresso,2
 Tea,3
 """
 
-CSV2= """
+CSV2 = """
 food_item,food_price
 cookie juice,2.5
 chocolatine,2
@@ -74,3 +74,8 @@ with tab2:
 
 with tab3:
     st.write(ANSWER_STR)
+
+
+def ma_fonction():
+    variable_inutile = 123
+    return True
