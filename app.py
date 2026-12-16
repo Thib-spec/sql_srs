@@ -74,3 +74,8 @@ with tab2:
 
 with tab3:
     st.write(ANSWER_STR)
+
+
+def ma_fonction():
+    variable_inutile = 123
+    return True
