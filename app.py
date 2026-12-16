@@ -37,7 +37,8 @@ Space Repetition System SQL Practice
 """)
 with st.sidebar:
     option = st.selectbox(
-        "What would you like to review",["Joins", "Group by", "Windows Function"],
+        "What would you like to review",
+        ["Joins", "Group by", "Windows Function"],
         index=None,
         placeholder="Select a theme",
     )
