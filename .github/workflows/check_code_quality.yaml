@@ -1,3 +1,4 @@
+
 name: check_code_quality
 
 on: pull_request
@@ -22,6 +23,7 @@ jobs:
   pylint:
     name: Pylint (optional)
     runs-on: ubuntu-24.04
+    continue-on-error: true
 
     steps:
       - uses: actions/checkout@v7
@@ -32,20 +34,5 @@ jobs:
 
       - run: pip install pylint
 
-
       - name: Run Pylint
-        id: pylint
-        continue-on-error: true
         run: pylint $(git ls-files '*.py')
-
-      - name: Pylint result
-        if: always()
-        run: |
-          if [ "${{ steps.pylint.outcome }}" = "failure" ]; then
-            echo "## ⚠️ Pylint warnings" >> "$GITHUB_STEP_SUMMARY"
-            echo "Pylint has detected issues. The merge is not blocked." >> "$GITHUB_STEP_SUMMARY"
-            echo "::warning::Pylint detected code quality issues."
-          else
-            echo "## ✅ Pylint passed" >> "$GITHUB_STEP_SUMMARY"
-            echo "No issues detected by Pylint." >> "$GITHUB_STEP_SUMMARY"
-          fi
